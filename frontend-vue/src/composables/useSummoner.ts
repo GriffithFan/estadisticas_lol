@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/vue-query'
-import { ref, computed, type Ref } from 'vue'
+import { computed, type Ref } from 'vue'
 import { api } from '@/services/api'
 
 interface Summoner {

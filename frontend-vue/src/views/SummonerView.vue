@@ -1,25 +1,19 @@
 <script setup lang="ts">
-import { onMounted, computed, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { onMounted, watch } from 'vue'
 import { useSummonerStore } from '@/stores/summoner'
 import { useDataDragon } from '@/composables/useDataDragon'
-import { useFormatters } from '@/composables/useFormatters'
 import RankCard from '@/components/summoner/RankCard.vue'
 import MatchCard from '@/components/summoner/MatchCard.vue'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
 
-const route = useRoute()
 const store = useSummonerStore()
 const { getProfileIcon } = useDataDragon()
-const { formatWinRate } = useFormatters()
 
 const props = defineProps<{
   region: string
   gameName: string
   tagLine: string
 }>()
-
-const fullName = computed(() => `${props.gameName}#${props.tagLine}`)
 
 const loadSummoner = async () => {
   await store.fetchDDragonVersion()

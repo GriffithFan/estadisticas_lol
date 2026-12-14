@@ -2,13 +2,17 @@
 
 Aplicacion web para consulta y analisis de estadisticas de League of Legends. Consume la API oficial de Riot Games para proporcionar informacion detallada sobre jugadores, partidas, campeones y rankings.
 
-## Novedades v2.0
+## Dos versiones en el mismo repo
 
-- Frontend Vue.js 3 con TypeScript
-- Backend Express con TypeScript
-- Sistema de Routing con Vue Router
-- Estado Global con Pinia
-- Diseno Responsivo
+El proyecto esta a mitad de una migracion y las dos versiones conviven:
+
+| | Stack | Estado |
+|---|---|---|
+| **v1** `backend/` + `frontend/` | FastAPI + JavaScript sin framework | **Es lo que se despliega.** El `Dockerfile` y `railway.toml` levantan esta. |
+| **v2** `backend-express/` + `frontend-vue/` | Express + Vue 3, los dos con TypeScript, Pinia y Vue Router | Compila y pasa sus pruebas, pero todavia no reemplazo a la v1. |
+
+Las dos hablan con la misma API de Riot Games. Si venis a leer codigo, la v2 es la
+que refleja como escribo hoy; si venis a correr la aplicacion, la v1 es la que anda.
 
 ## Caracteristicas
 
@@ -53,17 +57,6 @@ Aplicacion web para consulta y analisis de estadisticas de League of Legends. Co
 - Filtrado por región y cola
 - LP mínimo para cada tier
 
-## Estructura del Proyecto
-
-```
-estadisticas_lol/
-  backend/              # Backend Python (FastAPI)
-  backend-express/      # Backend Node.js (Express + TypeScript)
-  frontend/             # Frontend original (Vanilla JS)
-  frontend-vue/         # Frontend Vue.js 3 + TypeScript
-  tests/                # Tests
-```
-
 ## Requisitos
 
 ### Para Frontend Vue.js + Backend Express
@@ -76,7 +69,7 @@ estadisticas_lol/
 
 ## Instalación
 
-### Opcion 1: Vue.js + Express (Recomendado)
+### Opcion 1: Vue 3 + Express (la migracion)
 
 1. Clonar el repositorio:
 ```bash
@@ -100,7 +93,7 @@ npm run dev
 ```
 El frontend estará en `http://localhost:3000`
 
-### Opcion 2: Backend FastAPI (Original)
+### Opcion 2: FastAPI + JavaScript (lo que esta desplegado)
 
 1. Clonar el repositorio:
 ```bash
@@ -138,10 +131,14 @@ uvicorn backend.main:app --reload --port 8000
 El proyecto incluye pruebas automatizadas para los endpoints críticos del backend (recomendaciones, partida en vivo y utilidades de Data Dragon). Para ejecutarlas:
 
 ```bash
-python -m pytest tests -vv
+python -m pytest tests -vv        # 5 pruebas del backend FastAPI
+cd frontend-vue && npx vitest run # 10 pruebas del frontend Vue
 ```
 
 Las pruebas mockean las dependencias externas (Riot API y Data Dragon) para ofrecer feedback rápido sin necesidad de llamadas reales.
+
+Las tres partes (backend Python, frontend Vue y backend Express) se construyen y se
+prueban en cada push desde `.github/workflows/ci.yml`.
 
 ## Variables de Entorno
 

@@ -31,6 +31,7 @@ export interface Match {
   }
   info: {
     gameCreation: number
+    gameEndTimestamp?: number
     gameDuration: number
     gameMode: string
     gameType: string

@@ -9,8 +9,8 @@ const props = defineProps<{
   puuid: string
 }>()
 
-const { getChampionIcon, getItemIcon, getSummonerSpellIcon } = useDataDragon()
-const { formatDuration, formatTimeAgo, formatKDA } = useFormatters()
+const { getChampionIcon, getItemIcon, getSpellIcon } = useDataDragon()
+const { formatDuration, timeAgo } = useFormatters()
 
 const participant = computed(() => {
   return props.match.info.participants.find(p => p.puuid === props.puuid)
@@ -83,8 +83,8 @@ const queueName = computed(() => {
           class="champion-icon"
         />
         <div class="spells">
-          <img :src="getSummonerSpellIcon(participant.summoner1Id)" alt="spell" class="spell-icon" />
-          <img :src="getSummonerSpellIcon(participant.summoner2Id)" alt="spell" class="spell-icon" />
+          <img :src="getSpellIcon(participant.summoner1Id)" alt="spell" class="spell-icon" />
+          <img :src="getSpellIcon(participant.summoner2Id)" alt="spell" class="spell-icon" />
         </div>
       </div>
 
@@ -122,14 +122,14 @@ const queueName = computed(() => {
           <img 
             v-for="(itemId, index) in items" 
             :key="index"
-            :src="getItemIcon(itemId)"
+            :src="getItemIcon(itemId) ?? undefined"
             class="item-icon"
           />
         </div>
       </div>
 
       <div class="time-section">
-        <span class="time-ago">{{ formatTimeAgo(match.info.gameEndTimestamp) }}</span>
+        <span class="time-ago">{{ timeAgo(match.info.gameEndTimestamp ?? match.info.gameCreation) }}</span>
       </div>
     </div>
   </div>

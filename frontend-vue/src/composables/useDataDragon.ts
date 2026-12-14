@@ -47,6 +47,11 @@ export function useDataDragon() {
     return `https://ddragon.leagueoflegends.com/cdn/${store.ddragonVersion}/img/spell/${spellName}.png`
   }
 
+  // El splash no cuelga de una version: vive en /cdn/img/, no en /cdn/<version>/img/
+  const getChampionSplash = (championId: string): string => {
+    return `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${championId}_0.jpg`
+  }
+
   const getProfileIcon = (iconId: number): string => {
     return `https://ddragon.leagueoflegends.com/cdn/${store.ddragonVersion}/img/profileicon/${iconId}.png`
   }
@@ -61,6 +66,7 @@ export function useDataDragon() {
     getChampionName,
     getItemIcon,
     getSpellIcon,
+    getChampionSplash,
     getProfileIcon,
     getRankIcon
   }
