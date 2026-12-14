@@ -1,5 +1,7 @@
 # LoL Statistics
 
+[![CI](https://github.com/GriffithFan/estadisticas_lol/actions/workflows/ci.yml/badge.svg)](https://github.com/GriffithFan/estadisticas_lol/actions/workflows/ci.yml)
+
 Aplicacion web para consulta y analisis de estadisticas de League of Legends. Consume la API oficial de Riot Games para proporcionar informacion detallada sobre jugadores, partidas, campeones y rankings.
 
 ## Dos versiones en el mismo repo
