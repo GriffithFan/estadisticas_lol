@@ -16,7 +16,9 @@ jobs:
           python-version: '3.11'
           cache: pip
       - run: pip install -r requirements.txt
-      - run: pytest tests/ -q
+      # `python -m pytest` mete la raiz del repo en sys.path; `pytest` pelado no,
+      # y `tests/test_backend.py` importa `backend.main`.
+      - run: python -m pytest tests/ -q
 
   frontend-vue:
     name: Frontend Vue
